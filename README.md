@@ -1,496 +1,417 @@
-# Weather App with AI Prediction ️🤖
+<div align="center">
 
-A comprehensive Flutter weather application built with Clean Architecture featuring user authentication, real-time weather information, and AI-powered weather predictions. This modern weather app showcases advanced Flutter development practices including state management, internationalization, Firebase integration, weather API integration, geolocation services, machine learning integration, and responsive design.
+<!-- Brand Hero Banner: Navy #21384A -> Blue #396685 -> Teal #79ADAD -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:21384A,50:396685,100:79ADAD&height=220&section=header&text=Weather%20App%20with%20AI&fontSize=46&fontColor=FFFFFF&fontAlignY=38&desc=Flutter%20Clean%20Architecture%20%E2%80%A2%20WeatherAPI%20%E2%80%A2%20Firebase%20Auth%20%E2%80%A2%20Flask%20ML&descSize=16&descAlignY=58&descColor=E6F1F1" alt="Weather App with AI Banner" />
 
-## 👨‍💻 Author
+<br />
 
-Omar Khalifa
+<!-- Unified Brand Tech Badges -->
+<p>
+  <img src="https://img.shields.io/badge/Flutter-Cross--Platform-21384A?style=for-the-badge&logo=flutter&logoColor=79ADAD" alt="Flutter Cross-Platform" />
+  <img src="https://img.shields.io/badge/Dart-%3E%3D3.0.0%20%3C4.0.0-396685?style=for-the-badge&logo=dart&logoColor=FFFFFF" alt="Dart SDK >=3.0.0 <4.0.0" />
+  <img src="https://img.shields.io/badge/Firebase-Auth-21384A?style=for-the-badge&logo=firebase&logoColor=79ADAD" alt="Firebase Auth" />
+  <img src="https://img.shields.io/badge/Weather%20Data-WeatherAPI.com-396685?style=for-the-badge&logo=icloud&logoColor=FFFFFF" alt="WeatherAPI.com" />
+</p>
+<p>
+  <img src="https://img.shields.io/badge/Python-Flask%20ML%20API-21384A?style=for-the-badge&logo=flask&logoColor=79ADAD" alt="Python Flask ML API" />
+  <img src="https://img.shields.io/badge/ML-scikit--learn%20RandomForest-396685?style=for-the-badge&logo=scikitlearn&logoColor=FFFFFF" alt="scikit-learn RandomForest" />
+  <img src="https://img.shields.io/badge/State-BLoC%20%2F%20Cubit-21384A?style=for-the-badge&labelColor=396685" alt="BLoC / Cubit" />
+  <img src="https://img.shields.io/badge/Architecture-Clean%20Architecture-79ADAD?style=for-the-badge&labelColor=21384A" alt="Clean Architecture" />
+</p>
 
-- Project Owner & Lead Developer
-- Flutter & Mobile App Development Specialist
+<br />
 
-## 📸 Screenshots
+<!-- Quick Navigation -->
+<p>
+  <a href="#overview">Overview</a> &nbsp;&bull;&nbsp;
+  <a href="#screenshots">Screenshots</a> &nbsp;&bull;&nbsp;
+  <a href="#features">Features</a> &nbsp;&bull;&nbsp;
+  <a href="#tech-stack">Tech Stack</a> &nbsp;&bull;&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;&bull;&nbsp;
+  <a href="#getting-started">Getting Started</a> &nbsp;&bull;&nbsp;
+  <a href="#project-structure">Project Structure</a>
+</p>
+
+</div>
+
+---
+
+## Overview
+
+**Weather App with AI** (`weather_app`) is a cross-platform Flutter weather application built on **Clean Architecture** and **BLoC/Cubit**, paired with a **Python Flask** machine learning API.
+
+It combines **Firebase Email/Password Authentication**, **GPS-driven and searchable 3-day forecasts** from [WeatherAPI.com](https://www.weatherapi.com/), and an automated **scikit-learn `RandomForestClassifier`** backend that derives five binary meteorological indicators from live forecast data to predict whether conditions are suitable for going outside.
+
+| Component | Implementation in Repository |
+| :--- | :--- |
+| **Client App** | Flutter (`pubspec.yaml` package `weather_app`, Dart SDK `>=3.0.0 <4.0.0`) |
+| **Weather Provider** | WeatherAPI.com v1 (`forecast.json` 3-day forecast & `search.json` autocomplete) |
+| **Authentication** | Firebase Auth (Email/Password sign-up, verification check, sign-in, sign-out, password reset) |
+| **AI Prediction API** | Local Python Flask server (`app.py`, port `5001`) serving `random_forest_model.pkl` |
+| **Platform Targets** | Android, iOS, Web, Windows, macOS, Linux |
+
+---
+
+## Screenshots
+
+<div align="center">
 
 <table>
   <tr>
-    <th align="center">Splash Screen</th>
-    <th align="center">Onboarding</th>
-    <th align="center">Login Screen</th>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/splash-screen-link" width="200" height="400" alt="Splash Screen"/>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/43e11c26-da9a-4572-b96f-2f6e151f5e01" width="200" height="400" alt="Onboarding"/>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/c51b2be4-5859-491e-a9c0-413e3074d860" width="200" height="400" alt="Login Screen"/>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <th align="center">Sign Up Screen</th>
     <th align="center">Weather Home</th>
     <th align="center">Weather Search</th>
   </tr>
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/e09e3272-86a4-4975-8dad-0db04f8ccdc3" width="200" height="400" alt="Sign Up Screen"/>
+      <img src="https://github.com/user-attachments/assets/adc9751e-e0bd-4ad5-a5fa-0af007e05c98" width="240" alt="Weather Home Screen" />
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/adc9751e-e0bd-4ad5-a5fa-0af007e05c98" width="200" height="400" alt="Weather Home Screen"/>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/5bcccfec-a509-4e9d-8b3e-436e4e65b533" width="200" height="400" alt="Weather Search Screen"/>
+      <img src="https://github.com/user-attachments/assets/5bcccfec-a509-4e9d-8b3e-436e4e65b533" width="240" alt="Weather Search Screen" />
     </td>
   </tr>
 </table>
 
-> **Note**: Weather screen screenshots will be updated with actual app screenshots. The current app features a comprehensive weather interface with real-time data, 3-day forecasts, and location-based weather detection.
-
-## ✨ Features
-
-- **🔐 Authentication System**:
-
-  - User registration with email verification
-  - Secure login/logout functionality
-  - Firebase Auth integration
-  - Form validation and error handling
-
-- **☁️ Weather Integration**:
-
-  - Real-time weather forecasting with 3-day forecasts
-  - Location-based weather detection using GPS
-  - City/country search with auto-complete suggestions
-  - Weather data visualization with dynamic backgrounds
-  - Sunrise/sunset times and astronomical data
-  - Temperature, humidity, wind speed, and precipitation data
-  - Day/night theme adaptation based on local time
-
-- **🤖 AI Weather Prediction**:
-  - Machine Learning integration with Flask backend
-  - RandomForest classifier for weather pattern prediction
-  - Real-time AI predictions based on current weather conditions
-  - Weather condition classification (Rainy, Sunny, Hot, Mild, Normal)
-  - Intelligent weather parameter extraction from meteorological data
-  - RESTful API integration with custom ML model
-  - Scikit-learn based predictive analyticsrehensive Flutter application built with Clean Architecture featuring user authentication, real-time weather information, and AI-powered weather predictions. Originally designed as a movie discovery app, this project has evolved to showcase modern Flutter development practices including state management, internationalization, Firebase integration, weather API integration, geolocation services, machine learning integration, and responsive design.
-
-## 👨‍💻 Author
-
-Omar Khalifa
-
-- Project Owner & Lead Developer
-- Flutter & Mobile App Development Specialist
-
-## 📸 Screenshots
-
 <table>
   <tr>
-    <th align="center">Splash Screen</th>
-    <th align="center">Onboarding</th>
+    <th align="center">Auth Welcome</th>
     <th align="center">Login Screen</th>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/splash-screen-link" width="200" height="400" alt="Splash Screen"/>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/43e11c26-da9a-4572-b96f-2f6e151f5e01" width="200" height="400" alt="Onboarding"/>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/c51b2be4-5859-491e-a9c0-413e3074d860" width="200" height="400" alt="Login Screen"/>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
     <th align="center">Sign Up Screen</th>
-    <th align="center">Weather Home</th>
-    <th align="center">Weather Search</th>
   </tr>
   <tr>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/e09e3272-86a4-4975-8dad-0db04f8ccdc3" width="200" height="400" alt="Sign Up Screen"/>
+      <img src="https://github.com/user-attachments/assets/43e11c26-da9a-4572-b96f-2f6e151f5e01" width="200" alt="Auth Welcome Screen" />
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/adc9751e-e0bd-4ad5-a5fa-0af007e05c98" width="200" height="400" alt="Weather Home Screen"/>
+      <img src="https://github.com/user-attachments/assets/c51b2be4-5859-491e-a9c0-413e3074d860" width="200" alt="Login Screen" />
     </td>
     <td align="center">
-      <img src="https://github.com/user-attachments/assets/5bcccfec-a509-4e9d-8b3e-436e4e65b533" width="200" height="400" alt="Weather Search Screen"/>
+      <img src="https://github.com/user-attachments/assets/e09e3272-86a4-4975-8dad-0db04f8ccdc3" width="200" alt="Sign Up Screen" />
     </td>
   </tr>
 </table>
 
-> **Note**: Weather screen screenshots will be updated with actual app screenshots. The current app features a comprehensive weather interface with real-time data, 3-day forecasts, and location-based weather detection.
+</div>
 
-## ✨ Features
+---
 
-- **🔐 Authentication System**:
+## Features
 
-  - User registration with email verification
-  - Secure login/logout functionality
-  - Firebase Auth integration
-  - Form validation and error handling
+### Weather Forecasting & Adaptive UI
+- **3-Day Forecast**: Queries WeatherAPI `forecast.json` (`days: 3`) via `Dio` and displays the current city, average temperature (`°C`), local weekday and date, plus a horizontal 3-day forecast strip (`ForecastDays`) with condition icons.
+- **Daily Metrics & Astronomy**: Displays daily rain indicator and min/max temperatures (`TodayStatus`), alongside dedicated sunrise (`SunRiseBox`) and sunset (`SunSetBox`) cards.
+- **Time-of-Day Visuals**: Adapts the background artwork (`day_background.jpeg`, `sunset_background.jpeg`, `night_background.png`) and condition icon (`clear_state.png`, `sunset.png`, `night_state.png`) based on the location's local time relative to sunrise and sunset (`ShowData.checkTime`).
 
-- **�️ Weather Integration**:
+### Location Search & GPS Geolocation
+- **Live Autocomplete Search**: `SearchScreen` (`CountrySearchBar` + `SuggestionsBox`) queries WeatherAPI `search.json` as you type, showing matching city and country suggestions or navigating directly on submit.
+- **Automatic GPS Detection**: When opened without an explicit city argument, `WeatherRepositoryImpl` fetches the device's coordinates via `Geolocation.getCurrentPosition()` (`geolocator`) and passes `latitude,longitude` to WeatherAPI.
+- **Permission & Service Recovery**: Handles disabled location services (`506`), denied or permanently denied permissions (`505`), and settings launch failures (`507`) with in-app recovery buttons to request permission, open app/location settings, or retry.
 
-  - Real-time weather forecasting with 3-day forecasts
-  - Location-based weather detection using GPS
-  - City/country search with auto-complete suggestions
-  - Weather data visualization with dynamic backgrounds
-  - Sunrise/sunset times and astronomical data
-  - Temperature, humidity, wind speed, and precipitation data
-  - Day/night theme adaptation based on local time
+### AI Weather Prediction (Flask + Random Forest)
+- **Automatic Post-Forecast Inference**: Right after weather data loads in `WeatherCubit.fetchWeatherForecast`, the app extracts 5 binary weather features (`AiPramsModel`) and calls the Flask ML API (`POST /predict`).
+- **Outdoor-Suitability Banner**: `AiWidget` displays the model's binary output on `HomeScreen` — either *"It is Good Day To Go Outside"* (`1`) or *"It is not a Good Day To Go Outside"* (`0`).
+- **Resilient Model Loading**: `app.py` loads `random_forest_model.pkl` and runs a startup compatibility check; if pickle loading fails due to `scikit-learn` version mismatch, `load_or_create_model()` automatically trains and saves a compatible `RandomForestClassifier`.
 
-- **�🎨 Modern UI/UX**:
+### Authentication & Session Management
+- **Firebase Email/Password Auth**: Supports user registration with display name (`RegisterUsecase`), email verification dispatch (`VerifyEmailUsecase`), sign-in enforcing verified email status (`SignInUsecase`), sign-out (`SignOutUsecase`), and password reset (`ResetPasswordUsecase`).
+- **Client-Side Validation & Feedback**: Validates email format (`emailValidator`), username presence, and password rules (lowercase, uppercase, digit, and `>= 8` characters via `passwordValidator`), paired with loading overlays (`modal_progress_hud_nsn`) and alert dialogs (`stylish_dialog`).
+- **Persisted Session Routing**: Stores the signed-in user key in `SharedPreferences` (`AppPreferences` / `CacheKeys.userKey`) so `MyApp` routes returning users directly to `HomeScreen` and signed-out users to `AuthHomeScreen`.
 
-  - Beautiful animated splash screen with Lottie animations
-  - Interactive onboarding flow for new users
-  - Responsive design adapting to different screen sizes
-  - Smooth animations and transitions
-  - Weather-adaptive backgrounds and themes
+### Theming, Localization & Responsive Foundation
+- **Theme & Locale Cubits**: `ThemeCubit` (`light`, `dark`, `system`) and `LocaleCubit` (`en`, `ar`) persist user preferences in `SharedPreferences`; `EasyLocalization` loads `assets/lang/en.json` and `assets/lang/ar.json` with `en` as fallback.
+- **Responsive Scaling**: Uses `ScreenUtilInit` (`designSize: Size(375, 812)`, `minTextAdapt: true`, `splitScreenMode: true`) and `AppTheme` (`lightTheme` and `darkTheme` using the `Nunito` font family).
 
-- **🌍 Internationalization**:
+---
 
-  - Multi-language support (English & Arabic)
-  - RTL (Right-to-Left) layout support
-  - Easy Localization implementation
+## Tech Stack
 
-- **🎭 Theme Management**:
+### Flutter Client (`pubspec.yaml`)
 
-  - Light and dark theme support
-  - Dynamic theme switching
-  - Weather-adaptive UI elements
-  - Consistent design system
+| Category | Packages & Tools |
+| :--- | :--- |
+| **Framework & SDK** | Flutter (`3.32.2` noted in `pubspec.yaml`), Dart SDK `>=3.0.0 <4.0.0` |
+| **State Management & DI** | `flutter_bloc`, `equatable`, `get_it`, `dartz` |
+| **Networking & Persistence** | `dio`, `shared_preferences` |
+| **Firebase** | `firebase_core`, `firebase_auth` |
+| **Location Services** | `geolocator`, `geocoding` |
+| **UI & Formatting** | `flutter_screenutil`, `google_fonts`, `intl`, `easy_localization`, `modal_progress_hud_nsn`, `stylish_dialog`, `cached_network_image`, `flutter_svg`, `lottie`, `animate_do`, `flutter_animate`, `animator`, `cupertino_icons` |
+| **Serialization & Dev Tooling** | `json_annotation`, `freezed_annotation`, `build_runner`, `json_serializable`, `freezed`, `bloc_test`, `mockito`, `flutter_lints` |
 
-- **🏗️ Architecture**:
+### AI / ML Backend (`app.py`, `start_server.py`, `recreate_model.py`, `test_api_client.py`)
 
-  - Clean Architecture implementation
-  - BLoC pattern for state management
-  - Dependency injection with GetIt
-  - Separation of concerns
+| Category | Packages & Tools |
+| :--- | :--- |
+| **Web API** | Python 3, `Flask` (`host='0.0.0.0'`, `port=5001`) |
+| **Machine Learning** | `scikit-learn` (`RandomForestClassifier`), `NumPy`, `pickle` |
+| **API Verification** | `requests` (used by `test_api_client.py`) |
 
-- **🚀 Performance**:
-  - Efficient HTTP requests with Dio
-  - Local data caching with SharedPreferences
-  - Image caching for better performance
-  - Geolocation services integration
-  - Optimized build configurations
+---
 
-## 🏗️ Project Structure
+## Architecture
 
-This project follows **Clean Architecture** principles with the following structure:
+The Flutter app follows **Clean Architecture** organized by feature (`auth`, `weather`, `splash`, `onboarding`) with shared infrastructure under `lib/core/`. Dependencies are registered centrally in [`lib/core/services/service_locator.dart`](lib/core/services/service_locator.dart) using `GetIt` (`sl`), and route transitions are handled by [`lib/core/routing/app_router.dart`](lib/core/routing/app_router.dart).
 
-```text
-weather_app/
-├── lib/
-│   ├── core/                    # Shared functionality
-│   │   ├── constants/          # App constants and configurations
-│   │   ├── cubit/             # Global state management (Theme, Locale)
-│   │   ├── errors/            # Error handling and exceptions
-│   │   ├── extensions/        # Dart extensions for utilities
-│   │   ├── network/           # HTTP client and API services
-│   │   ├── routing/           # App navigation and routes
-│   │   ├── services/          # External services integration
-│   │   ├── theme/             # App theming and styling
-│   │   └── utils/             # Utility functions and helpers
-│   ├── features/               # Feature modules
-│   │   ├── splash/            # Splash screen feature
-│   │   ├── onboarding/        # Onboarding flow feature
-│   │   ├── auth/              # Authentication feature
-│   │   │   ├── data/          # Data layer (repositories, data sources)
-│   │   │   ├── domain/        # Domain layer (entities, use cases)
-│   │   │   └── presentation/  # Presentation layer (pages, widgets, BLoC)
-│   │   └── weather/           # Weather feature
-│   │       ├── data/          # Weather data layer
-│   │       │   ├── datasources/   # Remote data sources
-│   │       │   ├── models/        # Data models and DTOs
-│   │       │   └── repositories/  # Repository implementations
-│   │       ├── domain/        # Weather domain layer
-│   │       │   ├── entities/      # Weather entities
-│   │       │   ├── repositories/  # Repository contracts
-│   │       │   └── usecases/      # Weather use cases
-│   │       └── presentation/ # Weather presentation layer
-│   │           ├── cubit/         # Weather state management
-│   │           ├── pages/         # Weather screens
-│   │           └── widgets/       # Weather UI components
-│   │   └── auth/              # Authentication feature
-│   │       ├── data/          # Data layer (repositories, data sources)
-│   │       ├── domain/        # Domain layer (entities, use cases)
-│   │       └── presentation/  # Presentation layer (pages, widgets, BLoC)
-│   ├── app.dart               # Main app widget configuration
-│   ├── main.dart              # App entry point
-│   ├── app_bloc_observer.dart # BLoC observer for debugging
-│   └── firebase_options.dart  # Firebase configuration
-├── assets/                     # App assets
-│   ├── icons/                 # App icons
-│   ├── images/                # Image resources
-│   ├── lang/                  # Localization files (en.json, ar.json)
-│   └── lottie/                # Lottie animation files
-├── android/                   # Android-specific files
-├── ios/                       # iOS-specific files
-├── web/                       # Web-specific files
-├── windows/                   # Windows-specific files
-├── macos/                     # macOS-specific files
-├── linux/                     # Linux-specific files
-├── test/                      # Unit and widget tests
-├── pubspec.yaml              # Dependencies and project configuration
-└── README.md                 # Project documentation
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#21384A', 'primaryTextColor': '#FFFFFF', 'primaryBorderColor': '#79ADAD', 'lineColor': '#79ADAD', 'secondaryColor': '#396685', 'tertiaryColor': '#162633', 'background': '#0D1117', 'mainBkg': '#21384A', 'clusterBkg': '#162633', 'clusterBorder': '#396685', 'titleColor': '#79ADAD', 'edgeLabelBackground': '#21384A'}}}%%
+flowchart TB
+    subgraph Presentation["Presentation Layer (UI & BLoC / Cubit)"]
+        UI["Screens & Widgets<br/>HomeScreen • SearchScreen • AuthHomeScreen • LoginScreen • SignUpScreen"]
+        Cubits["State Management<br/>WeatherCubit • AuthCubit • ThemeCubit • LocaleCubit"]
+        UI <--> Cubits
+    end
+
+    subgraph Domain["Domain Layer (Business Logic)"]
+        UseCases["Use Cases<br/>GetWeatherForecast • GetAutoCompleteSuggestions • GetAiPredict<br/>LocationPermission UseCases • Auth UseCases"]
+        Repos["Repository Contracts & Entities<br/>WeatherRepository • AIRepository • LocationPermissionRepository • AuthRepository"]
+        UseCases --> Repos
+    end
+
+    subgraph Data["Data Layer (Implementations & Sources)"]
+        RepoImpl["Repository Implementations<br/>WeatherRepositoryImpl • AIRepositoryImpl<br/>LocationPermissionRepositoryImpl • AuthRepositoryImpl"]
+        DS["Data Sources & Local Storage<br/>WeatherRemoteDatasource • AiRemoteDatasource<br/>FirebaseAuthDatasource • DioConsumer • AppPreferences"]
+        RepoImpl --> DS
+    end
+
+    subgraph External["External Services & ML Backend"]
+        WAPI["WeatherAPI.com v1<br/>forecast.json • search.json"]
+        FB["Firebase Auth"]
+        GPS["Device GPS<br/>Geolocator / Geocoding"]
+        ML["Flask ML API (:5001)<br/>POST /predict → RandomForestClassifier"]
+    end
+
+    Cubits --> UseCases
+    Repos -. implemented by .-> RepoImpl
+    DS --> WAPI
+    DS --> FB
+    DS --> GPS
+    DS --> ML
+
+    classDef navy fill:#21384A,stroke:#79ADAD,stroke-width:1.5px,color:#FFFFFF
+    classDef blue fill:#396685,stroke:#79ADAD,stroke-width:1.5px,color:#FFFFFF
+    classDef teal fill:#1C3F4D,stroke:#79ADAD,stroke-width:2px,color:#E6F4F4
+
+    class UI,Cubits navy
+    class UseCases,Repos,RepoImpl,DS blue
+    class WAPI,FB,GPS,ML teal
 ```
 
-## 🛠️ Tech Stack
+### AI Prediction Pipeline & Endpoints
 
-### Core Dependencies
+When `WeatherCubit.fetchWeatherForecast()` succeeds, it immediately invokes `fetchAiPrediction(forecast)`. `AIRepositoryImpl._extractAiParamsFromWeather()` transforms the live `WeatherForecastModel` into a 5-element binary vector and sends it to the Flask API:
 
-- **Flutter**: Cross-platform mobile development framework
-- **Firebase**: Backend services (Auth, Core)
-- **BLoC**: State management and business logic
-- **Dio**: HTTP client for API requests
-- **Get It**: Dependency injection
-- **Easy Localization**: Internationalization support
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#21384A', 'primaryTextColor': '#FFFFFF', 'primaryBorderColor': '#79ADAD', 'lineColor': '#79ADAD', 'secondaryColor': '#396685', 'edgeLabelBackground': '#21384A'}}}%%
+flowchart LR
+    A["WeatherAPI<br/>forecast.json"] --> B["AIRepositoryImpl<br/>Feature Extraction"]
+    B --> C["5 Binary Features<br/>[isRainy, isSunny, isHot, isMild, isNormal]"]
+    C --> D["POST /predict<br/>Flask (:5001)"]
+    D --> E["RandomForestClassifier<br/>random_forest_model.pkl"]
+    E --> F["AiWidget<br/>1: Good Day • 0: Not Good"]
 
-### Weather & Location Services
+    classDef stepNavy fill:#21384A,stroke:#79ADAD,stroke-width:1.5px,color:#FFFFFF
+    classDef stepBlue fill:#396685,stroke:#79ADAD,stroke-width:1.5px,color:#FFFFFF
+    class A,C,E stepNavy
+    class B,D,F stepBlue
+```
 
-- **Geolocator**: GPS location services for weather detection
-- **Geocoding**: Address and location geocoding
-- **Weather API**: Real-time weather data and forecasting
-- **Location Permissions**: Handle location access permissions
+#### Extracted Feature Vector (`AiPramsModel`)
 
-### AI & Machine Learning Backend
+| Index | Feature | Condition Evaluating to `1` (`lib/features/weather/data/repositories/ai_repository_impl.dart`) |
+| :---: | :--- | :--- |
+| `0` | `isRainy` | `precipMm > 0.1`, `dailyWillItRain == 1`, `dailyChanceOfRain > 50`, or condition contains `rain`, `shower`, `drizzle`, or `storm` |
+| `1` | `isSunny` | Daytime (`isDay == 1`) and condition is `sunny`/`clear`, or `partly cloudy` with `cloud < 30`, or `cloud < 20` |
+| `2` | `isHot` | `tempC > 30.0` or `maxtempC > 32.0` |
+| `3` | `isMild` | `18.0 <= tempC <= 28.0`, `maxtempC <= 30.0`, and `mintempC >= 15.0` |
+| `4` | `isNormal` | `isRainy == 0`, `isHot == 0`, and `isMild == 1` |
 
-- **Flask**: Python web framework for ML API server
-- **scikit-learn**: Machine learning library with RandomForest classifier
-- **NumPy**: Numerical computing for data processing
-- **Pickle**: Model serialization and deserialization
-- **Pandas**: Data manipulation and analysis (if needed)
-- **Python 3.13+**: Backend runtime environment
-- **RESTful API**: HTTP-based communication between Flutter and ML backend
+#### Flask ML API Endpoints (`app.py`)
 
-### UI & Animation
+| Method | Endpoint | Description |
+| :---: | :--- | :--- |
+| `GET` | `/` | Service welcome string (`"Welcome to the ML Prediction API!"`) |
+| `GET` | `/test` | Health check returning `status` and `model_loaded` boolean |
+| `GET` | `/predict/help` | Returns expected JSON schema and an example `curl` command |
+| `POST` | `/predict` | Accepts `{"features": [0, 1, 1, 0, 0]}` and returns `{"prediction": [...], "probabilities": [...]}` |
 
-- **Flutter ScreenUtil**: Responsive screen adaptation
-- **Lottie**: Vector animations
-- **Animate Do**: Simple animations
-- **Flutter Animate**: Advanced animations
-- **Google Fonts**: Custom typography
-- **Flutter SVG**: SVG image support
-- **Cached Network Image**: Image caching
-- **Intl**: Date formatting and internationalization
+---
 
-### Data & Storage
-
-- **SharedPreferences**: Local data persistence
-- **Dartz**: Functional programming utilities
-- **Freezed**: Code generation for immutable classes
-- **JSON Annotation**: JSON serialization
-
-### Development Tools
-
-- **Build Runner**: Code generation
-- **BLoC Test**: Testing BLoC components
-- **Mockito**: Mocking for unit tests
-- **Flutter Lints**: Code quality and style
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- Flutter SDK (>=3.0.0)
-- Dart SDK
-- Android Studio / VS Code
-- Firebase project setup
-- WeatherAPI account for weather data
+- **Flutter SDK** with Dart `>=3.0.0 <4.0.0`
+- **Python 3** & `pip` (for the Flask ML prediction server)
+- **WeatherAPI.com account** for an API key ([weatherapi.com](https://www.weatherapi.com/))
+- **Firebase project** with **Email/Password Authentication** enabled ([console.firebase.google.com](https://console.firebase.google.com/))
 
-### Installation
+---
 
-1. **Clone the repository**
+### 1. Clone the Repository & Install Flutter Dependencies
 
-   ```bash
-   git clone <repository-url>
-   cd weather_app
-   ```
+```bash
+git clone https://github.com/omarek386/weather_app_with_ai.git
+cd weather_app_with_ai
+flutter pub get
+```
 
-2. **Install dependencies**
+If you modify JSON-serialized models under `lib/features/weather/data/models/`, regenerate `*.g.dart` files with:
 
-   ```bash
-   flutter pub get
-   ```
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
 
-3. **Generate code files**
+---
 
-   ```bash
-   flutter packages pub run build_runner build
-   ```
+### 2. Configure API Keys, Firebase & Endpoints
 
-4. **Configure Firebase**
+Both `lib/core/constants/api_keys.dart` and `lib/firebase_options.dart` are listed in `.gitignore` and must be created locally before building.
 
-   - Add your `google-services.json` file to `android/app/`
-   - Add your `GoogleService-Info.plist` file to `ios/Runner/`
-   - Update Firebase configuration in `lib/firebase_options.dart`
+#### A. WeatherAPI Key (`lib/core/constants/api_keys.dart`)
 
-5. **Configure Weather API**
+`WeatherRemoteDatasource` (`lib/features/weather/data/datasources/remote/weather_remote_datasource.dart`) reads `ApiKeys.weatherApiKey` and passes it as the `key` query parameter to `forecast.json` and `search.json`.
 
-   - Sign up for a free account at [WeatherAPI.com](https://www.weatherapi.com/)
-   - Get your API key from the dashboard
-   - Add your API key to `lib/core/constants/api_keys.dart`:
+Create `lib/core/constants/api_keys.dart`:
 
-     ```dart
-     class ApiKeys {
-       static const String weatherApiKey = 'your_weather_api_key_here';
-     }
-     ```
+```dart
+class ApiKeys {
+  static const String weatherApiKey = 'YOUR_WEATHERAPI_KEY_HERE';
+}
+```
 
-6. **Configure Location Permissions**
+#### B. Firebase Configuration (`lib/firebase_options.dart`)
 
-   - **Android**: Location permissions are already configured in `android/app/src/main/AndroidManifest.xml`
-   - **iOS**: Location permissions are configured in `ios/Runner/Info.plist`
+`lib/main.dart` initializes Firebase via `DefaultFirebaseOptions.currentPlatform`. Configure Firebase with the FlutterFire CLI:
 
-7. **Set up AI/ML Backend (Optional)**
+```bash
+flutterfire configure
+```
 
-   The app includes AI weather prediction capabilities. To enable this feature:
+Ensure Email/Password authentication is enabled in your Firebase Console, and place your platform configuration files where required:
+- Android: `android/app/google-services.json`
+- iOS: `ios/Runner/GoogleService-Info.plist`
 
-   - **Python Environment Setup**:
+#### C. Location Permissions
 
-     ```bash
-     # Navigate to project root
-     cd weather_app
+- **Android**: `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, and `ACCESS_BACKGROUND_LOCATION` are already declared in `android/app/src/main/AndroidManifest.xml`.
+- **iOS**: If targeting iOS, add `NSLocationWhenInUseUsageDescription` (and `NSLocationAlwaysAndWhenInUseUsageDescription` if needed) to `ios/Runner/Info.plist`.
 
-     # Create virtual environment
-     python -m venv .venv
+#### D. AI Backend Endpoint (`lib/core/constants/endpoint_constants.dart`)
 
-     # Activate virtual environment
-     # Windows
-     .venv\Scripts\activate
-     # macOS/Linux
-     source .venv/bin/activate
+`EndpointConstants.aiBaseUrl` defaults to the Android emulator loopback address:
 
-     # Install dependencies
-     pip install flask scikit-learn numpy requests
-     ```
+```dart
+static const String aiBaseUrl = 'http://10.0.2.2:5001/';
+```
 
-   - **Start the ML API Server**:
+- **Android Emulator**: Keep `http://10.0.2.2:5001/`.
+- **Physical Device**: Replace `10.0.2.2` with your host machine's local network IP (e.g., `http://<YOUR_LAN_IP>:5001/`).
+- **iOS Simulator / Desktop**: Use `http://localhost:5001/`.
 
-     ```bash
-     # Run the startup script (recommended)
-     python start_server.py
+---
 
-     # Or run directly
-     python app.py
-     ```
+### 3. Start the Python Flask ML Backend
 
-   - **Test the API**:
+```bash
+# Create and activate a virtual environment
+python3 -m venv .venv
 
-     ```bash
-     # Test the ML prediction endpoint
-     python test_api_client.py
+# macOS / Linux
+source .venv/bin/activate
+# Windows
+# .venv\Scripts\activate
 
-     # Or test manually
-     curl -X POST http://localhost:5001/predict -H "Content-Type: application/json" -d '{"features": [0, 1, 1, 0, 0]}'
-     ```
+# Install required Python packages
+pip install flask scikit-learn numpy requests
 
-   - **Configure Flutter App**:
-     - The app is configured to connect to `http://10.0.2.2:5001` (Android emulator)
-     - For physical devices, update the endpoint in your AI data source to your machine's IP address
-     - The ML model will be automatically created if not present
+# Start the server (checks dependencies and runs app.py on 0.0.0.0:5001)
+python start_server.py
+```
 
-8. **Run the app**
+You can also run the server directly or verify the model and endpoints with the included scripts:
 
-   ```bash
-   flutter run
-   ```
+```bash
+python app.py              # Run Flask server directly on port 5001
+python test_setup.py       # Verify Python packages and random_forest_model.pkl loading
+python recreate_model.py   # Recreate random_forest_model.pkl if sklearn versions differ
+python test_api_client.py  # Exercise /, /test, /predict/help, and POST /predict
+```
 
-## 🔥 Firebase Setup
+---
 
-This app uses Firebase for authentication. To set up Firebase:
+### 4. Run the Flutter Application
 
-1. Create a new Firebase project at [Firebase Console](https://console.firebase.google.com/)
-2. Enable Authentication and Email/Password sign-in method
-3. Add your Android/iOS app configuration files
-4. Run `flutterfire configure` to generate Firebase options (optional)
+With the Flask server running and your keys configured:
 
-## 🌤️ Weather API Setup
+```bash
+flutter run
+```
 
-The weather feature uses [WeatherAPI.com](https://www.weatherapi.com/) for real-time weather data:
+---
 
-1. Create a free account at WeatherAPI.com
-2. Obtain your API key from the dashboard
-3. The free tier includes:
-   - Current weather data
-   - 3-day weather forecast
-   - Weather alerts
-   - Location search with autocomplete
-   - Historical weather data (limited)
+## Project Structure
 
-## 🤖 AI Weather Prediction System
+```text
+weather_app_with_ai/
+├── lib/
+│   ├── main.dart                           # Entry point (Firebase, EasyLocalization, GetIt, BLoC)
+│   ├── app.dart                            # MaterialApp, ScreenUtilInit, ThemeCubit, initial route
+│   ├── app_bloc_observer.dart              # Global BLoC lifecycle observer
+│   ├── firebase_options.dart               # (gitignored — generated via `flutterfire configure`)
+│   ├── core/
+│   │   ├── constants/                      # app_constants, endpoint_constants, cache_keys, images,
+│   │   │                                   # strings_constants, app_data_types (+ gitignored api_keys.dart)
+│   │   ├── cubit/
+│   │   │   ├── locale/                     # LocaleCubit & LocaleState (en / ar)
+│   │   │   └── theme/                      # ThemeCubit & ThemeState (light / dark / system)
+│   │   ├── errors/                         # ServerException & Failure models
+│   │   ├── extensions/                     # Navigation, SizedBox, and Theme extensions
+│   │   ├── network/                        # ApiConsumer, DioConsumer, AppInterceptors, StatusCode
+│   │   ├── routing/                        # AppRouter & Routes definitions
+│   │   ├── services/
+│   │   │   ├── service_locator.dart        # GetIt dependency injection setup
+│   │   │   ├── Locatoin/geolocation.dart   # Geolocator & Geocoding wrapper
+│   │   │   ├── locale_service.dart
+│   │   │   └── theme_service.dart
+│   │   ├── theme/                          # AppColor & AppTheme (light/dark, Nunito)
+│   │   └── utils/                          # AppPreferences (SharedPreferences), AppUtils, typedefs
+│   └── features/
+│       ├── auth/                           # Firebase Auth feature (Clean Architecture)
+│       │   ├── data/                       # FirebaseAuthDatasource, AuthModel, AuthRepositoryImpl
+│       │   ├── domain/                     # AuthEntity, AuthRepository, 5 auth use cases
+│       │   └── presentation/               # AuthCubit, pages (auth_home, login, sign_up), validators, widgets
+│       ├── weather/                        # Weather & AI prediction feature (Clean Architecture)
+│       │   ├── data/                       # WeatherRemoteDatasource, AiRemoteDatasource, models (*.g.dart),
+│       │   │                               # WeatherRepositoryImpl, AIRepositoryImpl, LocationPermissionRepositoryImpl
+│       │   ├── domain/                     # Weather/Astro/Location/Permission entities, repositories, 6 use cases
+│       │   └── presentation/               # WeatherCubit, HomeScreen, SearchScreen, AiWidget, forecast/astro widgets
+│       ├── splash/                         # SplashScreen template
+│       └── onboarding/                     # OnboardingScreen template
+├── assets/
+│   ├── images/                             # Day/sunset/night backgrounds & weather/sun icons
+│   └── lang/                               # en.json & ar.json translation files
+├── tool/
+│   ├── generate_feature.dart               # CLI helper to scaffold a Clean Architecture feature
+│   └── generate_project.dart               # CLI helper to scaffold the full project layout
+├── app.py                                  # Flask ML prediction API (port 5001)
+├── start_server.py                         # Dependency checker & Flask server launcher
+├── recreate_model.py                       # Script to test/recreate random_forest_model.pkl
+├── test_setup.py                           # Python environment & pickle model verification script
+├── test_api_client.py                      # HTTP test client for Flask API endpoints
+├── random_forest_model.pkl                 # Serialized scikit-learn RandomForestClassifier
+├── test/                                   # Flutter widget test directory
+├── android/  ios/  web/  windows/  macos/  linux/
+├── firebase.json                           # FlutterFire platform mapping
+├── analysis_options.yaml                   # Dart/Flutter lint rules
+└── pubspec.yaml                            # Flutter dependencies & asset declarations
+```
 
-The app features an intelligent weather prediction system that analyzes current weather conditions and predicts weather patterns:
+---
 
-### How It Works
+<div align="center">
 
-1. **Data Collection**: The app extracts weather parameters from the WeatherAPI response
-2. **Feature Engineering**: Weather data is processed into 5 binary features:
+<sub>Built by <strong>Omar Khalifa</strong> (<a href="https://github.com/omarek386">@omarek386</a>)</sub>
 
-   - `isRainy`: Precipitation likelihood (>0.1mm or >50% chance)
-   - `isSunny`: Clear/sunny conditions with low cloud cover
-   - `isHot`: Temperature above 30°C/86°F
-   - `isMild`: Comfortable temperature range (18-28°C)
-   - `isNormal`: Balanced, non-extreme conditions
+<br />
 
-3. **ML Prediction**: A RandomForest classifier processes these features to make predictions
-4. **Real-time Integration**: Predictions are made automatically when weather data is fetched
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:79ADAD,50:396685,100:21384A&height=110&section=footer" alt="Footer Wave" />
 
-### Model Features
-
-- **Algorithm**: RandomForest Classifier (sklearn)
-- **Input Features**: 5 binary weather condition indicators
-- **Training**: Auto-generated synthetic weather patterns
-- **Deployment**: Flask REST API with automatic model creation
-- **Error Handling**: Comprehensive error handling with model recreation
-- **Compatibility**: Automatic scikit-learn version compatibility management
-
-### API Endpoints
-
-- `GET /`: Welcome message
-- `GET /test`: Health check and model status
-- `GET /predict/help`: API usage documentation
-- `POST /predict`: Weather prediction endpoint
-  ```json
-  {
-    "features": [0, 1, 1, 0, 0] // [isRainy, isSunny, isHot, isMild, isNormal]
-  }
-  ```
-
-## 📱 Supported Platforms
-
-- ✅ Android
-- ✅ iOS
-- ✅ Web
-- ✅ Windows
-- ✅ macOS
-- ✅ Linux
-
-## 🌍 Localization
-
-The app supports multiple languages:
-
-- English (en) - Default
-- Arabic (ar)
-
-Language files are located in `assets/lang/` directory.
-
-## 🎨 Theming
-
-The app includes both light and dark themes with dynamic theme switching functionality.
-
-## 📄 License
-
-This project is created and owned by Omar Khalifa. It serves as a demonstration of Flutter Clean Architecture and modern mobile development practices.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+</div>
