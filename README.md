@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Brand Hero Banner: Navy #21384A -> Blue #396685 -> Teal #79ADAD -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:21384A,50:396685,100:79ADAD&height=220&section=header&text=Weather%20App%20with%20AI&fontSize=46&fontColor=FFFFFF&fontAlignY=38&desc=Flutter%20Clean%20Architecture%20%E2%80%A2%20WeatherAPI%20%E2%80%A2%20Firebase%20Auth%20%E2%80%A2%20Flask%20ML&descSize=16&descAlignY=58&descColor=E6F1F1" alt="Weather App with AI Banner" />
+<img width="100%" src="assets/banner.svg" alt="Weather App with AI Banner" />
 
 <br />
 
@@ -412,6 +412,6 @@ weather_app_with_ai/
 
 <br />
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:79ADAD,50:396685,100:21384A&height=110&section=footer" alt="Footer Wave" />
+<img width="100%" src="assets/footer.svg" alt="Footer Wave" />
 
 </div>
